@@ -6,4 +6,11 @@
         <item>3 курс</item>
         <item>4 курс</item>
     </string-array>
+    <string-array name="authors_names">
+        <item>Дудкин Максим</item>
+    </string-array>
+
+    <string-array name="authors_photos">
+        <item>author2</item>
+    </string-array>
 </resources>
