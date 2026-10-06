@@ -19,8 +19,6 @@ class MainActivity : AppCompatActivity() {
 
         tabLayout = findViewById(R.id.tabLayout)
         viewPager = findViewById(R.id.viewPager)
-
-        // Устанавливаем адаптер
         viewPager.adapter = ViewPagerAdapter(this)
 
         // Связываем вкладки с ViewPager

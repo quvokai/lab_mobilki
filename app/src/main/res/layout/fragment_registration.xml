@@ -78,6 +78,14 @@
             android:text="Зарегистрироваться"
             android:layout_marginTop="16dp" />
 
+        <Button
+            android:id="@+id/btnStartGame"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=" Начать игру"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="#4CAF50" />
+
         <TextView
             android:id="@+id/tvResult"
             android:layout_width="match_parent"

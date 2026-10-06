@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import android.widget.*
 import androidx.fragment.app.Fragment
 import java.util.Calendar
+import android.content.Intent
 
 class RegistrationFragment : Fragment() {
 
@@ -63,6 +64,12 @@ class RegistrationFragment : Fragment() {
         // Кнопка
         btnRegister.setOnClickListener {
             registerPlayer()
+        }
+        // Кнопка "Начать игру"
+        val btnStartGame = view.findViewById<Button>(R.id.btnStartGame)
+        btnStartGame.setOnClickListener {
+            val intent = Intent(requireContext(), GameActivity::class.java)
+            startActivity(intent)
         }
     }
 
