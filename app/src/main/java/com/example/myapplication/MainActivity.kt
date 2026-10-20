@@ -11,7 +11,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tabLayout: TabLayout
     private lateinit var viewPager: ViewPager2
 
-    private val tabTitles = listOf("Регистрация", "Правила", "Авторы", "Настройки")
+    private val tabTitles = listOf("Регистрация", "Правила", "Авторы", "Настройки", "Рекорды")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

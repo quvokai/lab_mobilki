@@ -68,7 +68,13 @@ class RegistrationFragment : Fragment() {
         // Кнопка "Начать игру"
         val btnStartGame = view.findViewById<Button>(R.id.btnStartGame)
         btnStartGame.setOnClickListener {
-            val intent = Intent(requireContext(), GameActivity::class.java)
+            val name = etName.text.toString().trim().ifEmpty { "Аноним" } // Берём имя из формы
+            val difficulty = sbDifficulty.progress // Берём сложность из ползунка
+
+            val intent = Intent(requireContext(), GameActivity::class.java).apply {
+                putExtra("PLAYER_NAME", name)
+                putExtra("DIFFICULTY", difficulty)
+            }
             startActivity(intent)
         }
     }
