@@ -6,7 +6,8 @@ import kotlin.random.Random
 enum class BugType {
     NORMAL,   // Обычный
     FAST,     // Быстрый
-    RARE      // Редкий
+    RARE,      // Редкий
+    BONUS
 }
 
 // Игровая сущность "Жук"
@@ -53,6 +54,14 @@ data class Bug(
                     size = 0.12f,
                     type = type,
                     points = 50
+                )
+                BugType.BONUS -> Bug(
+                    id = id,
+                    x = 0.5f, y = 0.5f, // Появляется в центре
+                    speedX = 0f, speedY = 0f, // Бонус не двигается сам
+                    size = 0.15f, // Крупный
+                    type = type,
+                    points = 0 // Очки не даем, он дает эффект
                 )
             }
         }
