@@ -166,24 +166,36 @@ class GameView @JvmOverloads constructor(
         for (bug in bugs) {
             if (bug.type == BugType.BONUS) continue // Бонус не двигается сам по себе
 
-            bug.x += bug.speedX * gameSpeed
-            bug.y += bug.speedY * gameSpeed
-
-            // --- НОВОЕ: Влияние наклона телефона ---
+            // Применяем гравитацию только в режиме наклона
             if (tiltModeActive) {
-                // Умножаем на маленький коэффициент, чтобы жуки "скатывались" плавно
                 bug.speedX += gravityX * 0.0008f
                 bug.speedY += gravityY * 0.0008f
+            } else {
+                // В обычном режиме жуки просто летят по инерции
+                bug.x += bug.speedX * gameSpeed
+                bug.y += bug.speedY * gameSpeed
             }
 
-            // Отскок от стен
-            if (bug.x <= 0 || bug.x >= 1 - bug.size) bug.speedX *= -1
-            if (bug.y <= 0 || bug.y >= 1 - bug.size) bug.speedY *= -1
+            // === ОБРАБОТКА СТОЛКНОВЕНИЙ СО СТЕНАМИ ===
+            if (tiltModeActive) {
+                // В режиме наклона: гасим скорость при ударе о стену (трение/прилипание)
+                if (bug.x <= 0 || bug.x >= 1 - bug.size) {
+                    bug.speedX = 0f
+                }
+                if (bug.y <= 0 || bug.y >= 1 - bug.size) {
+                    bug.speedY = 0f
+                }
+            } else {
+                // В обычном режиме: классический отскок
+                if (bug.x <= 0 || bug.x >= 1 - bug.size) bug.speedX *= -1
+                if (bug.y <= 0 || bug.y >= 1 - bug.size) bug.speedY *= -1
+            }
 
+            // Жесткое ограничение координат, чтобы не улетели за экран при резком встряхивании
             bug.x = bug.x.coerceIn(0f, 1f - bug.size)
             bug.y = bug.y.coerceIn(0f, 1f - bug.size)
 
-            // Ограничение максимальной скорости, чтобы при сильном тряске не улетали мгновенно
+            // Ограничение максимальной скорости (защита от читерства тряской)
             bug.speedX = bug.speedX.coerceIn(-0.02f, 0.02f)
             bug.speedY = bug.speedY.coerceIn(-0.02f, 0.02f)
         }
